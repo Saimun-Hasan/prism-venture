@@ -35,9 +35,9 @@ export default function Home() {
             link: "/jute"
         },
         {
-            title: "IT",
+            title: "Tech",
             img: "/assets/img/homepage/it.webp",
-            link: "/it"
+            link: "/tech"
         },
         {
             title: "Contact Us",

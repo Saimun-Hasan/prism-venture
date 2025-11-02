@@ -32,7 +32,7 @@ export default function ItAbout({ yearsOfExperience, imageSrc }: ApparelAboutPro
     return (
         <div
             id="about"
-            className="w-full bg-[#fffdea] py-24 md:py-32 overflow-hidden"
+            className="w-full bg-gray-50 py-24 md:py-32 overflow-hidden"
             ref={ref}
             style={{ padding: "2.5rem" }}
         >

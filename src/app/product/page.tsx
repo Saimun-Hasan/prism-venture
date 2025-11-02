@@ -195,7 +195,7 @@ export default function Products() {
                                                 size="sm"
                                                 className={`text-xs ml-2 px-2 py-0 h-6 ${activeCategory === category.id && !activeSubcategory
                                                     ? 'bg-blue-100 text-blue-700'
-                                                    : 'text-blue-600 hover:bg-blue-100'
+                                                    : 'text-[#0A84FF] hover:bg-blue-100'
                                                     }`}
                                             >
                                                 Filter
@@ -207,7 +207,7 @@ export default function Products() {
                                                     <div
                                                         key={subcategory}
                                                         className={`pl-2 cursor-pointer ${activeSubcategory === subcategory.toLowerCase()
-                                                            ? 'text-blue-600 font-medium'
+                                                            ? 'text-[#0A84FF] font-medium'
                                                             : 'text-gray-500 hover:text-gray-800'
                                                             }`}
                                                         onClick={() => handleSubcategoryClick(category.id, subcategory)}

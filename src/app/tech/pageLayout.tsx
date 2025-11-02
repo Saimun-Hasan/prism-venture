@@ -5,25 +5,25 @@ import React, { useState, useEffect } from "react";
 
 // Components
 import ItHero from "./hero";
-import ItAbout from "./about";
+/* import ItAbout from "./about"; */
 import ItService from "./services";
-import Itsecurity from "./security";
-import Itquality from "./quality";
-import Contact from "../contact/page";
+import ItSolution from "./solution";
+import CaseStudies from "./cases";
+import ItProjects from "./projects";
+import TechStack from "./techStack";
+import ProcessSection from "./process";
+import TestimonialsSection from "./testimonials";
+import CareersSection from "./careers";
+import ContactSection from "./contact";
 
 //Lucide Icon
 import { ArrowUp } from "lucide-react";
 
 
-export default function It() {
-    const [yearsOfExperience, setYearsOfExperience] = useState(0);
+export default function ItPageLayout() {
     const [showGoToTop, setShowGoToTop] = useState(false);
 
     useEffect(() => {
-        const startYear = 2011;
-        const currentYear = new Date().getFullYear();
-        setYearsOfExperience(currentYear - startYear);
-
         const handleScroll = () => {
             if (window.scrollY > 300) {
                 setShowGoToTop(true);
@@ -42,17 +42,27 @@ export default function It() {
 
     return (
         <div className="min-h-screen">
-            <ItHero backgroundImage="/assets/img/bg/it.webp" />
+            <ItHero />
 
-            <ItAbout yearsOfExperience={yearsOfExperience} imageSrc="/assets/img/about/it_about.webp" />
+            {/* <ItAbout yearsOfExperience={yearsOfExperience} imageSrc="/assets/img/about/it_about.webp" /> */}
 
-            <ItService backgroundImage="/assets/img/bg/bg_services.webp" />
+            <ItService />
 
-            <Itsecurity />
+            <ItSolution />
 
-            <Itquality />
+            <CaseStudies />
 
-            <Contact />
+            <ItProjects />
+
+            <TechStack />
+
+            <ProcessSection />
+
+            <TestimonialsSection />
+
+            <CareersSection />
+
+            <ContactSection />
 
             {showGoToTop && (
                 <button

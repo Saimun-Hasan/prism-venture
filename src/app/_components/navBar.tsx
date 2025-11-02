@@ -32,7 +32,7 @@ export default function NavBar() {
 
     const isHomePage = pathname === "/";
     // const isJutepage = pathname === "/jute";
-    const isItpage = pathname === "/it";
+    const isItpage = pathname === "/tech";
     const isContact = pathname === "/contact";
     const isProduct = pathname === "/product";
 
@@ -89,19 +89,24 @@ export default function NavBar() {
 
             {!isHomePage && (
                 <header className={`
-                    fixed flex h-[var(--navbar-height)] self-center shrink-0 items-center px-4 md:px-6 dark:bg-gray-950 z-40 transition-all duration-300
-                    ${isContact
-                        ? 'w-[50%] rounded-4xl top-2 bg-[#fff7a6]'
-                        : isScrolled
-                            ? 'w-[75%] xl:w-fit rounded-4xl top-2 bg-[#fff7a6]'
-                            : 'w-full top-0 bg-transparent'
+                    fixed flex h-[var(--navbar-height)] self-center shrink-0 items-center px-4 md:px-6 z-40
+                    transition-[width,background-color,top,box-shadow,border-radius] duration-400 ease-out
+                    ${isItpage
+                        ? isScrolled
+                            ? "w-[75%] xl:w-fit rounded-4xl top-2 bg-[#fff7a6] shadow-md"
+                            : "w-full top-0 bg-white shadow-none"
+                        : isContact
+                            ? "w-[50%] rounded-4xl top-2 bg-[#fff7a6]"
+                            : isScrolled
+                                ? "w-[75%] xl:w-fit rounded-4xl top-2 bg-[#fff7a6] shadow-md"
+                                : "w-full top-0 bg-transparent shadow-none"
                     }
                 `}>
-                    <Topbar isHomePage={isHomePage} />
+                    {/* <Topbar isHomePage={isHomePage} /> */}
 
                     <div className="lg:hidden flex" onClick={() => handleNavigation("/")}>
                         <Image src="/prism-bd.webp" alt="Prism Venture logo" width={35} height={35} />
-                        <span className="sr-only">Prism BD</span>
+                        <span className="sr-only">Prism Venture</span>
                     </div>
 
                     <nav className="flex-1 items-center justify-center ml-auto hidden lg:flex gap-6">
@@ -119,12 +124,14 @@ export default function NavBar() {
                                 >
                                     Home
                                 </button> */}
-                                <button
-                                    onClick={() => isProduct ? handleNavigation("/apparel", "about") : scrollToSection("about")}
-                                    className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md font-medium transition-colors hover:text-[#006ef7] focus:text-[#006ef7] focus:outline-none"
-                                >
-                                    About
-                                </button>
+                                {!isItpage && (
+                                    <button
+                                        onClick={() => isProduct ? handleNavigation("/apparel", "about") : scrollToSection("about")}
+                                        className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md font-medium transition-colors hover:text-[#006ef7] focus:text-[#006ef7] focus:outline-none"
+                                    >
+                                        About
+                                    </button>
+                                )}
                                 <button
                                     onClick={() => isProduct ? handleNavigation("/apparel", "services") : scrollToSection("services")}
                                     className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md font-medium transition-colors hover:text-[#006ef7] focus:text-[#006ef7] focus:outline-none"
@@ -133,18 +140,42 @@ export default function NavBar() {
                                 </button>
                                 {isItpage && (
                                     <button
-                                        onClick={() => scrollToSection("security")}
+                                        onClick={() => scrollToSection("solutions")}
                                         className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md font-medium transition-colors hover:text-[#006ef7] focus:text-[#006ef7] focus:outline-none"
                                     >
-                                        Security
+                                        Solutions
                                     </button>
                                 )}
                                 {isItpage && (
                                     <button
-                                        onClick={() => scrollToSection("quality_control")}
+                                        onClick={() => scrollToSection("cases")}
                                         className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md font-medium transition-colors hover:text-[#006ef7] focus:text-[#006ef7] focus:outline-none"
                                     >
-                                        Quality
+                                        Case Studies
+                                    </button>
+                                )}
+                                {isItpage && (
+                                    <button
+                                        onClick={() => scrollToSection("projects")}
+                                        className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md font-medium transition-colors hover:text-[#006ef7] focus:text-[#006ef7] focus:outline-none"
+                                    >
+                                        Projects
+                                    </button>
+                                )}
+                                {isItpage && (
+                                    <button
+                                        onClick={() => scrollToSection("stack")}
+                                        className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md font-medium transition-colors hover:text-[#006ef7] focus:text-[#006ef7] focus:outline-none"
+                                    >
+                                        Tech Stack
+                                    </button>
+                                )}
+                                {isItpage && (
+                                    <button
+                                        onClick={() => scrollToSection("careers")}
+                                        className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md font-medium transition-colors hover:text-[#006ef7] focus:text-[#006ef7] focus:outline-none"
+                                    >
+                                        Careers
                                     </button>
                                 )}
                                 {!isItpage && (
@@ -191,7 +222,7 @@ export default function NavBar() {
                                     Jute
                                 </button>
                                 <button
-                                    onClick={() => handleNavigation("/it")}
+                                    onClick={() => handleNavigation("/tech")}
                                     className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md font-medium transition-colors hover:text-[#006ef7] focus:text-[#006ef7] focus:outline-none"
                                 >
                                     IT
@@ -208,7 +239,7 @@ export default function NavBar() {
                                 <span className="sr-only">Toggle navigation menu</span>
                             </Button>
                         </SheetTrigger>
-                        <SheetContent className="bg-[#fff7a6]">
+                        <SheetContent className="bg-white">
 
                             <SheetTitle className="sr-only">
                                 Navigation Menu
@@ -242,20 +273,43 @@ export default function NavBar() {
                                         {/* <button onClick={() => isProduct ? handleNavigation("/apparel", "home") : scrollToSection("home")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
                                             Home
                                         </button> */}
-                                        <button onClick={() => isProduct ? handleNavigation("/apparel", "about") : scrollToSection("about")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
-                                            About
-                                        </button>
+
+                                        {!isItpage && (
+                                            <button onClick={() => isProduct ? handleNavigation("/apparel", "about") : scrollToSection("about")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
+                                                About
+                                            </button>
+                                        )}
                                         <button onClick={() => isProduct ? handleNavigation("/apparel", "services") : scrollToSection("services")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
                                             Services
                                         </button>
 
                                         {isItpage && (
                                             <>
-                                                <button onClick={() => scrollToSection("security")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
-                                                    Security
+                                                <button onClick={() => scrollToSection("solutions")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
+                                                    Solutions
                                                 </button>
-                                                <button onClick={() => scrollToSection("quality_control")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
-                                                    Quality
+                                                <button onClick={() => scrollToSection("cases")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
+                                                    Case Studies
+                                                </button>
+                                                <button
+                                                    onClick={() => scrollToSection("projects")}
+                                                    className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left"
+                                                >
+                                                    Projects
+                                                </button>
+
+                                                <button
+                                                    onClick={() => scrollToSection("stack")}
+                                                    className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left"
+                                                >
+                                                    Tech Stack
+                                                </button>
+
+                                                <button
+                                                    onClick={() => scrollToSection("careers")}
+                                                    className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left"
+                                                >
+                                                    Careers
                                                 </button>
                                             </>
                                         )}
@@ -287,7 +341,7 @@ export default function NavBar() {
                                         <button onClick={() => handleNavigation("/jute")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
                                             Jute
                                         </button>
-                                        <button onClick={() => handleNavigation("/it")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
+                                        <button onClick={() => handleNavigation("/tech")} className="flex w-full items-center py-2 px-5 rounded-md hover:text-white hover:bg-[#006ef7] dark:hover:bg-gray-800 text-sm font-semibold transition-colors text-left">
                                             IT
                                         </button>
                                     </>
@@ -297,21 +351,22 @@ export default function NavBar() {
                             <div className="absolute bottom-6 left-6 right-6">
                                 <div className="flex justify-between items-center border-t pt-4 border-[#006ef7] dark:border-gray-700">
                                     <div>
-                                        <button className="text-medium">
-                                            ©
+                                        <p className="text-sm text-gray-700">
+                                            © {currentYear}{" "}
                                             <Link
                                                 href="https://www.linkedin.com/in/saimun-hasan"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="font-semibold text-black"
                                             >
-                                                Saimun Hasan.
-                                            </Link>{" "}
-                                            {currentYear}
-                                        </button>
+                                                Saimun Hasan
+                                            </Link>
+                                            . All rights reserved.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
+
                         </SheetContent>
                     </Sheet>
                 </header>
